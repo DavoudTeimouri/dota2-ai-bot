@@ -747,7 +747,7 @@ local function startsWithExclamation(str)
 end
 
 local function parseCommand(command)
-    local action, target = Utils.TrimString(command):match("^(%S+)%s+(.*)$")
+    local action, target = Utils.TrimString(command):match("^(%S+)%s*(.*)$")
     return action, target
 end
 
@@ -772,8 +772,12 @@ local function handleCommand(inputStr, PlayerID, bTeamOnly)
     for _, command in ipairs(commands) do
 		local subKey, subVal = command:match("(!%w+)%s*(.*)")
 
-		if subKey == "!pick" and GetGameMode() ~= GAMEMODE_CM and GetGameMode() ~= GAMEMODE_REVERSE_CM then
-			print("Picking hero " .. subVal .. ', is-for-ally: ' .. tostring(bTeamOnly))
+				if subKey == "!pick" and GetGameMode() ~= GAMEMODE_CM and GetGameMode() ~= GAMEMODE_REVERSE_CM then
+				if subVal == "" then
+					print("Missing hero name after !pick")
+					return
+				end
+				print("Picking hero " .. subVal .. ', is-for-ally: ' .. tostring(bTeamOnly))
 			local hero = GetHumanChatHero(subVal);
 			if hero ~= "" then
 				if not X.CanPickHero(GetTeam(), hero) then
@@ -807,7 +811,11 @@ local function handleCommand(inputStr, PlayerID, bTeamOnly)
 			end
 
 		elseif subKey == "!ban" and GetGameState() == GAME_STATE_HERO_SELECTION then
-			print("Banning hero " .. subVal)
+			if subVal == "" then
+			print("Missing hero name after !ban")
+			return
+		end
+		print("Banning hero " .. subVal)
 			local hero = GetHumanChatHero(subVal);
 			if hero ~= "" then
 				if AlreadyPickedOnTeam(hero) then
@@ -825,6 +833,10 @@ local function handleCommand(inputStr, PlayerID, bTeamOnly)
 			print("Selecting pos " .. subVal)
 			local sTeamNameLocal = GetTeamForPlayer(PlayerID) == TEAM_RADIANT and 'TEAM_RADIANT' or 'TEAM_DIRE'
 			local remainingPos = RemainingPos[sTeamNameLocal]
+			if not subVal:match("^[1-5]$") then
+				print("Invalid position: " .. tostring(subVal) .. " (use 1-5)")
+				return
+			end
 			if Utils.HasValue(remainingPos, subVal) then
 				local role = tonumber(subVal)
 				local playerIndex = PlayerID + 1
@@ -854,10 +866,15 @@ local function handleCommand(inputStr, PlayerID, bTeamOnly)
 			end
 
 		elseif subKey:match("^!(%d+)pos$") ~= nil and GetGameState() == GAME_STATE_PRE_GAME then
-			local x, y = inputStr:match("^!(%d+)pos (%d+)$")
+			local x, y = command:match("^!(%d+)pos%s+(%d+)$")
 			local xi = tonumber(x)
 			if not xi or xi < 1 or xi > 5 then
 				print("Invalid bot index: " .. tostring(x))
+				return
+			end
+			local yi = tonumber(y)
+			if not yi or yi < 1 or yi > 5 then
+				print("Invalid position: " .. tostring(y) .. " (use 1-5)")
 				return
 			end
 			if x and y then
@@ -986,8 +1003,8 @@ end
 --==============================================================================
 
 function GetHumanChatHero(name)
-	if name == nil then return ""; end
-	name = name:lower()
+    if type(name) ~= "string" or name == "" then return ""; end
+    name = name:lower()
 	for _, hero in pairs(SupportedHeroes) do
 		if heroUnitNames['en'][hero] and heroUnitNames['en'][hero]:lower() == name then
 			print('Found hero ' .. hero .. ' for '..name)
@@ -1005,7 +1022,8 @@ function GetHumanChatHero(name)
 end
 
 function SelectHeroChatCallback(PlayerID, ChatText, bTeamOnly)
-	local text = string.lower(ChatText);
+    if type(ChatText) ~= "string" then return end
+    local text = string.lower(ChatText);
 
 	if GetGameState() == GAME_STATE_HERO_SELECTION and string.len(ChatText) == 2 then
 		if Localization.Supported(ChatText) then
