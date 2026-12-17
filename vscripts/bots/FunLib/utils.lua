@@ -1072,6 +1072,7 @@ function ____exports.GetCachedVars(key, withinTime)
     return nil
 end
 function ____exports.CleanupCachedVars()
+    if not ____exports.GameStates.cachedVars then return end
     local now = DotaTime()
     for k, v in pairs(____exports.GameStates.cachedVars) do
         if type(k) == "string" and k:match("-Time$") then
