@@ -6,8 +6,9 @@ local Localization = require(GetScriptDirectory()..'/FunLib/localization')
 
 
 local bot = GetBot()
+if bot == nil then return end
 local botName = bot:GetUnitName()
-if bot == nil or bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
+if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
 
 local local_mode_laning_generic = nil
 local nAllyCreeps = nil

@@ -1,6 +1,7 @@
 local Defend = require( GetScriptDirectory()..'/FunLib/aba_defend')
 
 local bot = GetBot()
+if bot == nil then return end
 local botName = bot:GetUnitName()
 
 if bot:IsInvulnerable() or not bot:IsHero() or not string.find(botName, "hero") or bot:IsIllusion() then
