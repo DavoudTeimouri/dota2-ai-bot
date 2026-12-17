@@ -8404,7 +8404,7 @@ function AbilityUsageThink()
                             if not ab:IsFullyCastable() then
                                 local rem = ab:GetCooldownTimeRemaining()
                                 if rem > 0 and rem < 120 then
-                                    local abName = ab:GetName and ab:GetName() or "unknown"
+                                    local abName = (ab.GetName and ab:GetName()) or "unknown"
                                     EnemyCD.NotifyUltCast(pid, abName, DotaTime() - rem)
                                 end
                             end

@@ -17,29 +17,26 @@ local function run_test(testFile)
     end
 end
 
--- Discover and run all test_*.lua files in tests/
+-- Discover all test_*.lua files in tests/
 local testFiles = {}
-for i = 1, 100 do
-    local name = string.format("tests/test_%02d.lua", i)
-    local f = io.open(name, "r")
-    if f then
-        f:close()
-        table.insert(testFiles, name)
-    else
-        break
+local p = io.popen('ls tests/test_*.lua 2>/dev/null')
+if p then
+    for line in p:lines() do
+        table.insert(testFiles, line)
     end
+    p:close()
 end
 
--- Also add explicitly named test files
-local explicitTests = {
-    "tests/test_hero_selection.lua",
-}
-for _, tf in ipairs(explicitTests) do
-    local found = false
-    for _, tf2 in ipairs(testFiles) do
-        if tf2 == tf then found = true break end
+-- Fallback: explicit list if glob fails
+if #testFiles == 0 then
+    local explicitTests = {
+        "tests/test_hero_selection.lua",
+        "tests/test_enemy_cd.lua",
+    }
+    for _, tf in ipairs(explicitTests) do
+        local f = io.open(tf, "r")
+        if f then f:close() table.insert(testFiles, tf) end
     end
-    if not found then table.insert(testFiles, tf) end
 end
 
 if #testFiles == 0 then

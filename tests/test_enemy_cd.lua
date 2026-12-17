@@ -5,6 +5,7 @@ Tests cooldown tracking logic without needing Dota 2 VM.
 
 package.path = "vscripts/bots/?.lua;" .. package.path
 
+local Mock = require("tests.mock_dota_api")  -- sets DotaTime, GetBot, etc. globals
 local EnemyCD = require("vscripts.bots.FunLib.aba_enemy_cd")
 
 local passed = 0
@@ -78,10 +79,11 @@ assert_not_nil(cds2["ability_b"], "player 2 has ability_b")
 
 -- Test 5: GetUltName for known heroes
 print("Test: GetUltName...")
-local Mock = require("tests.mock_dota_api")
 local antimage = Mock.Unit("npc_dota_hero_antimage", 2, 1000, 1000, 0, 0)
 local ultName = EnemyCD.GetUltName(antimage)
-assert_eq(ultName, "antimage_mana_break", "antimage ult name") -- Actually antimage ult is Mana Break? No, it's not an ult
+assert_eq(type(ultName), "string", "GetUltName returns string for hero without ult")
+-- Antimage has no traditional ult; fallback pattern returns <hero>_ability
+assert_eq(ultName, "antimage_ability", "antimage fallback ult name")
 -- Actually Antimage's ult is not a traditional ult. Let's check a hero with a clear ult.
 local magnataur = Mock.Unit("npc_dota_hero_magnataur", 3, 1000, 1000, 0, 0)
 -- GetUltName constructs name from unit name, which won't match actual ability names

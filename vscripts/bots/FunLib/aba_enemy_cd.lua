@@ -1,6 +1,10 @@
 local X = {}
 
-local J = require(GetScriptDirectory()..'/FunLib/jmz_func')
+-- Guard require for headless test environments (GetScriptDirectory may not exist)
+local J
+if GetScriptDirectory ~= nil then
+    J = require(GetScriptDirectory()..'/FunLib/jmz_func')
+end
 
 -- Enemy ultimate cooldown tracker
 -- Tracks when we observe enemy ultimates being cast, estimates when they'll be ready again

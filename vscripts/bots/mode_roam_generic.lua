@@ -1056,6 +1056,7 @@ function CheckLaneToGank(botPosition)
 	local bestDesire = 0
 
 	for _, lane in pairs(laneAndT1s) do
+		repeat
 		local enemyCountInLane = J.GetEnemyCountInLane(lane[1])
 		if enemyCountInLane > 0 then
 			local tTower = GetTower(GetTeam(), lane[2])
@@ -1067,12 +1068,12 @@ function CheckLaneToGank(botPosition)
 
 				-- Skip this lane if it's too far (> 4000 units — would take too long)
 				if botDistToLane > 4000 and not J.HasItem(bot, 'item_tpscroll') then
-					goto continue_lane
+					break
 				end
 
 				-- Skip if this is our own assigned lane (don't "gank" our own lane)
 				if lane[1] == bot:GetAssignedLane() then
-					goto continue_lane
+					break
 				end
 
 				-- Better gank conditions: enemy is pushed forward (closer to our tower)
@@ -1093,7 +1094,7 @@ function CheckLaneToGank(botPosition)
 				end
 			end
 		end
-		::continue_lane::
+		until true
 	end
 
 	if bestLane then
