@@ -1480,7 +1480,7 @@ function J.GetItem2(bot, sItemName)
 		local item = bot:GetItemInSlot(i)
 		if item ~= nil
 		then
-			if string.find(item:GetName(), sItemName)
+			if string.find(item:GetName(), sItemName, 1, true)
 			then
 				return item
 			end
@@ -2964,7 +2964,7 @@ end
 
 function J.IsKeyWordUnit( keyWord, uUnit )
 
-	if string.find( uUnit:GetUnitName(), keyWord ) ~= nil
+	if string.find( uUnit:GetUnitName(), keyWord, 1, true ) ~= nil
 	then
 		return true
 	end
@@ -5886,7 +5886,7 @@ function J.FindEnemyUnit(name)
 	do
 		if J.IsValid(unit)
 		then
-			if string.find(unit:GetUnitName(), name) then
+			if string.find(unit:GetUnitName(), name, 1, true) then
 				return unit
 			end
 		end

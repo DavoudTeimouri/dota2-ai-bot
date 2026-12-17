@@ -250,7 +250,7 @@ function X.IsMinionInLane(hMinionUnit, lane)
         if J.IsValid(ally)
         and hMinionUnit ~= ally
         and ally:IsIllusion()
-        and string.find(bot:GetUnitName(), ally:GetUnitName())
+        and string.find(bot:GetUnitName(), ally:GetUnitName(), 1, true)
         then
             if ally.to_farm_lane == lane
             or GetUnitToLocationDistance(ally, GetLaneFrontLocation(GetTeam(), lane, 0)) < 1600

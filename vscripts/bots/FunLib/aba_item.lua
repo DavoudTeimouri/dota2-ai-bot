@@ -1134,7 +1134,7 @@ function Item.HasItemWithName( bot, iname )
 	for i = 0, 8 do
 		local item = bot:GetItemInSlot( i )
 		if item ~= nil then
-			if string.find(item:GetName(), iname) then return true end
+			if string.find(item:GetName(), iname, 1, true) then return true end
 		end
 	end
 	return false

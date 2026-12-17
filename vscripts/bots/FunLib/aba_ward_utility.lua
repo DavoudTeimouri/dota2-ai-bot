@@ -657,7 +657,7 @@ function X.IsOtherWardClose(vLocation, sWardName, nRadius, bTeam, bCheckLifespan
 
 	for _, ward in pairs(unitList) do
 		if J.IsValid(ward)
-		and string.find(ward:GetUnitName(), sWardName)
+		and string.find(ward:GetUnitName(), sWardName, 1, true)
         and GetUnitToLocationDistance(ward, vLocation) <= nRadius
         then
 			if bCheckLifespan then
