@@ -52,7 +52,7 @@ do
     }
 
     local function GetHumanChatHero(name)
-        if name == nil then return "" end
+        if type(name) ~= "string" or name == "" then return "" end
         name = name:lower()
         for _, hero in pairs(SupportedHeroes) do
             if HeroNameMap[hero] and HeroNameMap[hero]:lower() == name then

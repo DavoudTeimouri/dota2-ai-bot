@@ -1010,7 +1010,7 @@ function X.cm_GetStrongestUnit( nEnemyUnits )
 			and not unit:IsAncientCreep()
 			and unit:GetMagicResist() < 1.05 - unit:GetHealth()/1100
 			and not J.IsOtherAllysTarget( unit )
-			and string.find( unit:GetUnitName(), 'siege' ) == nil
+			and string.find( unit:GetUnitName(), 'siege', 1, true ) == nil
 			and ( nLV < 25 or unit:GetTeam() == TEAM_NEUTRAL )
 		then
 			if string.find( unit:GetUnitName(), 'ranged' ) ~= nil
