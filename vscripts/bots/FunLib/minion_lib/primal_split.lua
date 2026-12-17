@@ -12,7 +12,7 @@ function X.MinionThink(aBot, hMinionUnit)
     nEnemyHeroes = hMinionUnit:GetNearbyHeroes(1600, true, BOT_MODE_NONE)
 
 	if J.IsValid(hMinionUnit) then
-		if string.find(hMinionUnit:GetUnitName(), "npc_dota_brewmaster_storm") then
+		if string.find(hMinionUnit:GetUnitName(), "npc_dota_brewmaster_storm", 1, true) then
 			if (hMinionUnit:IsUsingAbility()) then return end
 			DispelMagic = hMinionUnit:GetAbilityByName("brewmaster_storm_dispel_magic")
 			Cyclone = hMinionUnit:GetAbilityByName("brewmaster_storm_cyclone")
@@ -33,7 +33,7 @@ function X.MinionThink(aBot, hMinionUnit)
 				return
 			end
 		end
-		if string.find(hMinionUnit:GetUnitName(), "npc_dota_brewmaster_earth") then
+		if string.find(hMinionUnit:GetUnitName(), "npc_dota_brewmaster_earth", 1, true) then
 			if (hMinionUnit:IsUsingAbility()) then return end
 			HurlBoulder = hMinionUnit:GetAbilityByName("brewmaster_earth_hurl_boulder")
 			HurlBoulderDesire, HurlBoulderTarget = UseHurlBoulder(hMinionUnit)
@@ -49,10 +49,10 @@ function X.MinionThink(aBot, hMinionUnit)
 
 		end
 
-		if string.find(hMinionUnit:GetUnitName(), "npc_dota_brewmaster_fire") then
+		if string.find(hMinionUnit:GetUnitName(), "npc_dota_brewmaster_fire", 1, true) then
 		end
 
-		if string.find(hMinionUnit:GetUnitName(), "npc_dota_brewmaster_void") then
+		if string.find(hMinionUnit:GetUnitName(), "npc_dota_brewmaster_void", 1, true) then
 			if (hMinionUnit:IsUsingAbility()) then return end
 			AstralPull = hMinionUnit:GetAbilityByName("brewmaster_void_astral_pull")
 			AstralPullDesire, AstralPullTarget = UseAstralPull(hMinionUnit)

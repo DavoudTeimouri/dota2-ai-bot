@@ -1247,13 +1247,13 @@ function J.GetUnitListTotalAttackDamage(bot, tUnits, fTimeInterval)
 			local sUnitName = unit:GetUnitName()
 
             if J.IsSuspiciousIllusion(unit) then
-                if string.find(sUnitName, 'phantom_lancer') then
+                if string.find(sUnitName, 'phantom_lancer', 1, true) then
                     nAttackDamage = nAttackDamage * 0.19
-                elseif string.find(sUnitName, 'naga_siren') then
+                elseif string.find(sUnitName, 'naga_siren', 1, true) then
                     nAttackDamage = nAttackDamage * 0.4
-                elseif string.find(sUnitName, 'chaos_knight') then
+                elseif string.find(sUnitName, 'chaos_knight', 1, true) then
                     -- full
-                elseif string.find(sUnitName, 'terrorblade') then
+                elseif string.find(sUnitName, 'terrorblade', 1, true) then
                     if J.IsUnitNearby(bot, tUnits, 1200, sUnitName, true) then
                         nAttackDamage = nAttackDamage * (0.6 + 0.25)
                     else
@@ -1568,13 +1568,13 @@ local function GetUnitAttackDamage(unit, fInterval, bIllusion)
 		local sUnitName = unit:GetUnitName()
 
 		if bIllusion and J.IsSuspiciousIllusion(unit) then
-			if string.find(sUnitName, 'phantom_lancer') then
+			if string.find(sUnitName, 'phantom_lancer', 1, true) then
 				nAttackDamage = nAttackDamage * 0.19
-			elseif string.find(sUnitName, 'naga_siren') then
+			elseif string.find(sUnitName, 'naga_siren', 1, true) then
 				nAttackDamage = nAttackDamage * 0.4
-			elseif string.find(sUnitName, 'chaos_knight') then
+			elseif string.find(sUnitName, 'chaos_knight', 1, true) then
 				-- full
-			elseif string.find(sUnitName, 'terrorblade') then
+			elseif string.find(sUnitName, 'terrorblade', 1, true) then
 				if IsEnemyTerrorbladeNear(unit, 1200) then
 					nAttackDamage = nAttackDamage * 0.6 * (1.25)
 				else
@@ -3007,7 +3007,7 @@ function J.IsRoshan( nTarget )
 			and not nTarget:IsNull()
 			and nTarget:CanBeSeen()
 			and nTarget:IsAlive()
-			and string.find( nTarget:GetUnitName(), "roshan" ) ~= nil
+			and string.find( nTarget:GetUnitName(), "roshan", 1, true) ~= nil
 
 end
 
@@ -3375,18 +3375,18 @@ function J.IsPingCloseToValidTower(nTeam, ping, nRadius, fInterval)
 			and not unit:HasModifier('modifier_backdoor_protection')
 			and not unit:HasModifier('modifier_backdoor_protection_in_base')
 			and not unit:HasModifier('modifier_backdoor_protection_active')
-			and not string.find(unit:GetUnitName(), 'fillers')
+			and not string.find(unit:GetUnitName(), 'fillers', 1, true)
 			then
 				local sUnitName = unit:GetUnitName()
 				if J.GetDistance(unit:GetLocation(), ping.location) <= nRadius and GameTime() < ping.time + fInterval then
 					local nLane = LANE_MID
-					if string.find(sUnitName, '_fort') then
+					if string.find(sUnitName, '_fort', 1, true) then
 						nLane = LANE_MID
-					elseif string.find(sUnitName, '_top') then
+					elseif string.find(sUnitName, '_top', 1, true) then
 						nLane = LANE_TOP
-					elseif string.find(sUnitName, '_mid') then
+					elseif string.find(sUnitName, '_mid', 1, true) then
 						nLane = LANE_MID
-					elseif string.find(sUnitName, '_bot') then
+					elseif string.find(sUnitName, '_bot', 1, true) then
 						nLane = LANE_BOT
 					end
 					return true, nLane
@@ -4683,7 +4683,7 @@ function J.WeAreStronger(bot, nRadius)
 					end
 				else
 					if not J.IsMeepoClone(unit)
-					and not string.find(sUnitName, 'lone_druid_bear')
+					and not string.find(sUnitName, 'lone_druid_bear', 1, true)
 					and not unit:HasModifier('modifier_item_helm_of_the_undying_active')
 					then
 						table.insert(tAllyHeroes, unit)
@@ -4701,7 +4701,7 @@ function J.WeAreStronger(bot, nRadius)
 					end
 				else
 					if not J.IsMeepoClone(unit)
-					and not string.find(sUnitName, 'lone_druid_bear')
+					and not string.find(sUnitName, 'lone_druid_bear', 1, true)
 					and not unit:HasModifier('modifier_item_helm_of_the_undying_active')
 					then
 						table.insert(tEnemyHeroes, unit)
@@ -5213,7 +5213,7 @@ function J.IsUnitBetweenMeAndLocation(hSource, hTarget, vTargetLoc, nRadius)
 		if J.IsValid(unit)
 		and GetUnitToUnitDistance(GetBot(), unit) <= 1600
 		and not unit:IsBuilding()
-		and not string.find(unit:GetUnitName(), 'ward')
+		and not string.find(unit:GetUnitName(), 'ward', 1, true)
 		and hSource ~= unit
 		and hTarget ~= unit
 		then
@@ -5559,7 +5559,7 @@ function J.IsTormentor(nTarget)
 			and not nTarget:IsNull()
 			and nTarget:CanBeSeen()
 			and nTarget:IsAlive()
-			and string.find(nTarget:GetUnitName(), 'miniboss') ~= nil
+			and string.find(nTarget:GetUnitName(), 'miniboss', 1, true) ~= nil
 end
 
 function J.IsDoingTormentor(bot)
@@ -5804,24 +5804,24 @@ function J.GetEnemiesAroundLoc(vLoc, nRadius)
 				or unit:HasModifier('modifier_dominated') then
 					nUnitCount = nUnitCount + 1
 				end
-			elseif string.find(unit:GetUnitName(), 'spiderling') then nUnitCount = nUnitCount + 0.1
-			elseif string.find(unit:GetUnitName(), 'eidolon') then nUnitCount = nUnitCount + 0.3
-			elseif string.find(unitName, 'siege') and not string.find(unitName, 'upgraded') then
+			elseif string.find(unit:GetUnitName(), 'spiderling', 1, true) then nUnitCount = nUnitCount + 0.1
+			elseif string.find(unit:GetUnitName(), 'eidolon', 1, true) then nUnitCount = nUnitCount + 0.3
+			elseif string.find(unitName, 'siege', 1, true) and not string.find(unitName, 'upgraded', 1, true) then
 				nUnitCount = nUnitCount + 0.6
-			elseif string.find(unitName, 'upgraded') then nUnitCount = nUnitCount + 1
-			elseif string.find(unitName, 'warlock_golem') then
+			elseif string.find(unitName, 'upgraded', 1, true) then nUnitCount = nUnitCount + 1
+			elseif string.find(unitName, 'warlock_golem', 1, true) then
 				if DotaTime() < 10 * 60 then nUnitCount = nUnitCount + 3
 				elseif DotaTime() < 20 * 60 then nUnitCount = nUnitCount + 2.5
 				elseif DotaTime() < 30 * 60 then nUnitCount = nUnitCount + 2
 				else nUnitCount = nUnitCount + 1.5 end
-			elseif string.find(unitName, 'lone_druid_bear') then nUnitCount = nUnitCount + 3
-			elseif string.find(unitName, 'shadow_shaman_ward') then nUnitCount = nUnitCount + 2
-			elseif string.find(unit:GetUnitName(), "tombstone") then nUnitCount = nUnitCount + 2
+			elseif string.find(unitName, 'lone_druid_bear', 1, true) then nUnitCount = nUnitCount + 3
+			elseif string.find(unitName, 'shadow_shaman_ward', 1, true) then nUnitCount = nUnitCount + 2
+			elseif string.find(unit:GetUnitName(), "tombstone", 1, true) then nUnitCount = nUnitCount + 2
 			elseif J.IsSuspiciousIllusion(unit) then
 				if unit:HasModifier('modifier_arc_warden_tempest_double')
-					or string.find(unit:GetUnitName(), 'chaos_knight')
-					or string.find(unit:GetUnitName(), 'naga_siren') then nUnitCount = nUnitCount + 2 end
-			elseif not (string.find(unitName, 'observer_wards') or string.find(unitName, 'sentry_wards')) then nUnitCount = nUnitCount + 1 end
+					or string.find(unit:GetUnitName(), 'chaos_knight', 1, true)
+					or string.find(unit:GetUnitName(), 'naga_siren', 1, true) then nUnitCount = nUnitCount + 2 end
+			elseif not (string.find(unitName, 'observer_wards', 1, true) or string.find(unitName, 'sentry_wards', 1, true)) then nUnitCount = nUnitCount + 1 end
 			if J.GetLocationToLocationDistance(ancientLoc, vLoc) < 1600 then nUnitCount = nUnitCount + 2 end
 		end
 	end
@@ -5857,7 +5857,7 @@ function J.GetInventoryNetworth()
 			if J.IsValidHero(enemy)
 			and not J.IsSuspiciousIllusion(enemy)
 			and not enemy:HasModifier('modifier_arc_warden_tempest_double')
-			and not string.find(enemy:GetUnitName(), 'lone_druid_bear')
+			and not string.find(enemy:GetUnitName(), 'lone_druid_bear', 1, true)
 			and not J.IsMeepoClone(enemy)
 			then
 				local id = enemy:GetPlayerID()
@@ -6405,7 +6405,7 @@ function J.GetPowerCogsCountInLoc(loc, nRadius)
 	for _, unit in pairs(GetUnitList(UNIT_LIST_ALL))
 	do
 		if J.IsValid(unit)
-		and string.find(unit:GetUnitName(), 'rattletrap_cog')
+		and string.find(unit:GetUnitName(), 'rattletrap_cog', 1, true)
 		and GetUnitToLocationDistance(unit, loc) <= nRadius
 		then
 			count = count + 1

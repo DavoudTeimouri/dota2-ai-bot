@@ -342,7 +342,7 @@ function NeutralItems:RemoveEnhan(unit)
 	for idx = 1, 20 do
 		local currentItem = unit:GetItemInSlot(idx)
 		if currentItem ~= nil then
-			if string.find(currentItem:GetName(), "item_enhancement") then
+			if string.find(currentItem:GetName(), "item_enhancement", 1, true) then
 				unit:RemoveItem(currentItem)
 				-- return
 			end

@@ -2,7 +2,7 @@ local Push = require( GetScriptDirectory()..'/FunLib/aba_push')
 local bot = GetBot()
 if bot == nil then return end
 local botName = bot:GetUnitName()
-if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
+if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero", 1, true) or bot:IsIllusion() then return end
 if bot.PushLaneDesire == nil then bot.PushLaneDesire = {0, 0, 0} end
 
 function GetDesire()

@@ -417,7 +417,7 @@ function X.ConsiderCatchLick()
 			and not J.IsOtherAllysTarget(creep)
 			then
                 local sCreepName = creep:GetUnitName()
-                if string.find(sCreepName, 'ranged') then
+                if string.find(sCreepName, 'ranged', 1, true) then
                     local nLocationAoE = bot:FindAoELocation(true, true, creep:GetLocation(), 0, 600, 0, 0)
                     if nLocationAoE.count > 0 or J.IsUnitTargetedByTower(creep, false) then
                         return BOT_ACTION_DESIRE_HIGH, creep
@@ -501,7 +501,7 @@ function X.ConsiderFrogstomp()
             if J.IsValid(creep) and J.CanBeAttacked(creep) and not J.IsRunning(creep) then
                 local nLocationAoE = bot:FindAoELocation(true, false, creep:GetLocation(), 0, nRadius, 0, 0)
                 if (nLocationAoE.count >= 4)
-                or (nLocationAoE.count >= 3 and string.find(creep:GetUnitName(), 'upgraded'))
+                or (nLocationAoE.count >= 3 and string.find(creep:GetUnitName(), 'upgraded', 1, true))
                 then
                     return BOT_ACTION_DESIRE_HIGH, nLocationAoE.targetloc
                 end

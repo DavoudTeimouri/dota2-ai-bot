@@ -52,11 +52,11 @@ function X.GetDesire(bot__)
             local unitLocation = unit:GetLocation()
             local withinAttackRange = GetUnitToUnitDistance(bot, unit) <= botAttackRange
 
-            if string.find(unitName, 'rattletrap_cog')
+            if string.find(unitName, 'rattletrap_cog', 1, true)
             then
                 -- Expanded Armature
                 -- seems? facet have a frame hit when inside
-                if string.find(botName, 'rattletrap') and withinAttackRange then
+                if string.find(botName, 'rattletrap', 1, true) and withinAttackRange then
                     if J.IsGoingOnSomeone(bot) then
                         if J.IsValidHero(botTarget)
                         and J.CanCastOnNonMagicImmune(botTarget)
@@ -124,10 +124,10 @@ function X.GetDesire(bot__)
 
             if bot:GetTeam() ~= unit:GetTeam()
             then
-                if string.find(unitName, 'juggernaut_healing_ward')
-                or string.find(unitName, 'roshans_banner')
-                or string.find(unitName, 'land_mine')
-                or string.find(unitName, 'ignis_fatuus')
+                if string.find(unitName, 'juggernaut_healing_ward', 1, true)
+                or string.find(unitName, 'roshans_banner', 1, true)
+                or string.find(unitName, 'land_mine', 1, true)
+                or string.find(unitName, 'ignis_fatuus', 1, true)
                 then
                     if J.IsInRange(bot, unit, botAttackRange) then return 1 end
                     if J.IsInRange(bot, unit, botAttackRange + 200) then return RemapValClamped(J.GetHP(bot), 0.1, 0.9, 0, 0.96) end
@@ -135,16 +135,16 @@ function X.GetDesire(bot__)
                     if #tAllyHeroes >= #tEnemyHeroes then return RemapValClamped(J.GetHP(bot), 0.2, 0.9, 0, 0.7) end
                 end
 
-                if string.find(unitName, 'siege') then
+                if string.find(unitName, 'siege', 1, true) then
                     if #tEnemyHeroes_all == 0 and J.GetDistanceFromAncient(bot, false) < 3000 then
                         return 0.5
                     end
                 end
 
-                if string.find(unitName, 'shadow_shaman_ward')
-                or string.find(unitName, 'invoker_forged_spirit')
-                or string.find(unitName, 'venomancer_plague_ward')
-                or string.find(unitName, 'clinkz_skeleton_archer') then
+                if string.find(unitName, 'shadow_shaman_ward', 1, true)
+                or string.find(unitName, 'invoker_forged_spirit', 1, true)
+                or string.find(unitName, 'venomancer_plague_ward', 1, true)
+                or string.find(unitName, 'clinkz_skeleton_archer', 1, true) then
                     if J.GetHP(bot) > 0.7 and J.IsInRange(bot, unit, botAttackRange) then
                         if #tEnemyHeroes == 0 then return RemapValClamped(J.GetHP(bot), 0.3, 0.9, 0, 0.75) end
                         if #tAllyHeroes >= #tEnemyHeroes then return 0.4 end
@@ -165,7 +165,7 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'pugna_nether_ward')
+                if string.find(unitName, 'pugna_nether_ward', 1, true)
                 then
                     if J.IsInRange(bot, unit, botAttackRange + 150) then
                         if (J.IsGoingOnSomeone(bot)
@@ -185,9 +185,9 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'grimstroke_ink_creature')
-                or string.find(unitName, 'weaver_swarm')
-                or string.find(unitName, 'tidehunter_anchor')
+                if string.find(unitName, 'grimstroke_ink_creature', 1, true)
+                or string.find(unitName, 'weaver_swarm', 1, true)
+                or string.find(unitName, 'tidehunter_anchor', 1, true)
                 then
                     if #tEnemyHeroes == 0 then
                         return 0.9
@@ -211,7 +211,7 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'gyrocopter_homing_missile')
+                if string.find(unitName, 'gyrocopter_homing_missile', 1, true)
                 then
                     if not J.IsInTeamFight(bot, 900)
                     and withinAttackRange
@@ -225,7 +225,7 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'zeus_cloud')
+                if string.find(unitName, 'zeus_cloud', 1, true)
                 then
                     if #tAllyHeroes >= #tEnemyHeroes or #tEnemyHeroes_all == 0
                     then
@@ -234,8 +234,8 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'lone_druid_bear')
-                or string.find(unitName, 'npc_dota_brewmaster')
+                if string.find(unitName, 'lone_druid_bear', 1, true)
+                or string.find(unitName, 'npc_dota_brewmaster', 1, true)
                 then
                     if #tAllyHeroes >= 2 and #tAllyHeroes_all > #tEnemyHeroes_all
                     then
@@ -260,7 +260,7 @@ function X.GetDesire(bot__)
 
                 if unit:HasModifier('modifier_dominated')
                 or unit:HasModifier('modifier_chen_holy_persuasion')
-                or string.find(unitName, 'visage_familiar') then
+                or string.find(unitName, 'visage_familiar', 1, true) then
                     local unitAttackDamage = X.GetUnitAttackDamageWithinTime(unit, 5.5)
                     botAttackDamage = X.GetUnitAttackDamageWithinTime(bot, 5.0)
 
@@ -273,13 +273,13 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'lycan_wolf')
-                or string.find(unitName, 'eidolon')
-                or string.find(unitName, 'beastmaster_boar')
-                or string.find(unitName, 'beastmaster_greater_boar')
-                or string.find(unitName, 'furion_treant')
-                or string.find(unitName, 'broodmother_spiderling')
-                or string.find(unitName, 'skeleton_warrior')
+                if string.find(unitName, 'lycan_wolf', 1, true)
+                or string.find(unitName, 'eidolon', 1, true)
+                or string.find(unitName, 'beastmaster_boar', 1, true)
+                or string.find(unitName, 'beastmaster_greater_boar', 1, true)
+                or string.find(unitName, 'furion_treant', 1, true)
+                or string.find(unitName, 'broodmother_spiderling', 1, true)
+                or string.find(unitName, 'skeleton_warrior', 1, true)
                 then
                     local tUnits = X.GetUnitTypeAttackingBot(botLocation, 1600, unitName)
                     local unitAttackDamage = X.GetTotalAttackDamage(tUnits, 4.0)
@@ -294,8 +294,8 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if (string.find(unitName, 'observer_wards')
-                or string.find(unitName, 'sentry_wards'))
+                if (string.find(unitName, 'observer_wards', 1, true)
+                or string.find(unitName, 'sentry_wards', 1, true))
                 and X.IsThereSentry(unit:GetLocation())
                 then
                     if not X.IsBeingAttackedByHero(bot) or #tEnemyHeroes <= 1
@@ -305,7 +305,7 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'phoenix_sun')
+                if string.find(unitName, 'phoenix_sun', 1, true)
                 then
                     if (#tAllyHeroes >= #tEnemyHeroes or J.WeAreStronger(bot, 1600))
                     and not bot:HasModifier('modifier_phoenix_fire_spirit_burn')
@@ -319,7 +319,7 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'tombstone')
+                if string.find(unitName, 'tombstone', 1, true)
                 then
                     if #tAllyHeroes_all >= #tEnemyHeroes_all and not J.IsRetreating(bot)
                     then
@@ -328,7 +328,7 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'undying_zombie')
+                if string.find(unitName, 'undying_zombie', 1, true)
                 then
                     if #tAllyHeroes_all >= #tEnemyHeroes_all and not J.IsRetreating(bot)
                     then
@@ -337,7 +337,7 @@ function X.GetDesire(bot__)
                     end
                 end
 
-                if string.find(unitName, 'warlock_golem')
+                if string.find(unitName, 'warlock_golem', 1, true)
                 then
                     botAttackDamage = X.GetUnitAttackDamageWithinTime(bot, 5)
                     local unitAttackDamage = X.GetUnitAttackDamageWithinTime(unit, 5)

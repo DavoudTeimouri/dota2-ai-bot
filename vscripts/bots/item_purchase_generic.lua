@@ -1,7 +1,7 @@
 local bot = GetBot()
 if bot == nil then return end
 local botName = bot:GetUnitName()
-if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
+if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero", 1, true) or bot:IsIllusion() then return end
 
 if GAMEMODE_ARDM == nil then GAMEMODE_ARDM = 20 end
 local Item = require( GetScriptDirectory()..'/FunLib/aba_item' )
@@ -516,7 +516,7 @@ function ItemPurchaseThink()
 				local name = item:GetName()
 				if not tNeverSell[name]
 				and not tNewBuildNeeds[name]
-				and not string.find(name, 'token')
+				and not string.find(name, 'token', 1, true)
 				then
 					table.insert(tSellable, { slot = slot, name = name, cost = GetItemCost(name) })
 				end
@@ -529,7 +529,7 @@ function ItemPurchaseThink()
 		for _, entry in ipairs(tSellable) do
 			local item = bot:GetItemInSlot(entry.slot)
 			if item ~= nil then
-				if string.find(entry.name, 'recipe') or entry.cost < 1000 then
+				if string.find(entry.name, 'recipe', 1, true) or entry.cost < 1000 then
 					bot:ActionImmediate_SellItem(item)
 					print("[ARDM] Sold: "..entry.name.." (cost: "..entry.cost..")")
 				end
@@ -658,7 +658,7 @@ function ItemPurchaseThink()
 	-- try to recover own dropped items (generic, not only for bear)
 	local dropped = GetDroppedItemList()
 	for _, d in pairs(dropped) do
-		if d ~= nil and d.owner == bot and d.item ~= nil and not string.find(d.item:GetName(), 'token') then
+		if d ~= nil and d.owner == bot and d.item ~= nil and not string.find(d.item:GetName(), 'token', 1, true) then
 			local dist = GetUnitToLocationDistance(bot, d.location)
 			if dist > 200 and dist < 1000 then
 				bot:Action_MoveToLocation(d.location)
@@ -688,7 +688,7 @@ function ItemPurchaseThink()
 						local itemName = item:GetName()
 						if Utils.HasValue(Item['tEarlyConsumableItem'], itemName)
 						or Utils.HasValue(Item['item_ultimate_scepter'], itemName)
-						or (string.find(itemName, 'boot') and bearNetworth > 600)
+						or (string.find(itemName, 'boot', 1, true) and bearNetworth > 600)
 						or itemName == 'item_tpscroll' and Item.HasItem(bear, 'item_tpscroll')
 						then
 							-- do nothing, keep it.
@@ -704,8 +704,8 @@ function ItemPurchaseThink()
 		local dropItemList = GetDroppedItemList()
 		for _, tDropItem in pairs( dropItemList )
 		do
-			if tDropItem.owner == Utils.GetLoneDruid(bot).hero and not string.find(tDropItem.item:GetName(), 'token')
-			and not (string.find(tDropItem.item:GetName(), 'boot') and Item.HasItemWithName(bot, 'boot')) then
+			if tDropItem.owner == Utils.GetLoneDruid(bot).hero and not string.find(tDropItem.item:GetName(), 'token', 1, true)
+			and not (string.find(tDropItem.item:GetName(), 'boot', 1, true) and Item.HasItemWithName(bot, 'boot')) then
 				local distance = GetUnitToLocationDistance(bot, tDropItem.location)
 				if distance > 200 and distance < 1000 and tDropItem.owner == bot
 				then
@@ -1281,9 +1281,9 @@ function IsThereHealingInStash(unit)
 		local item = unit:GetItemInSlot(i)
 		if item ~= nil
 		then
-			if string.find(item:GetName(), 'item_flask')
-			or string.find(item:GetName(), 'item_tango')
-			or string.find(item:GetName(), 'item_bottle')
+			if string.find(item:GetName(), 'item_flask', 1, true)
+			or string.find(item:GetName(), 'item_tango', 1, true)
+			or string.find(item:GetName(), 'item_bottle', 1, true)
 			then
 				amount = amount + 1
 			end

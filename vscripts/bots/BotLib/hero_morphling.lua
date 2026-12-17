@@ -954,7 +954,7 @@ function X.SetRatios()
         local hItem = bot:GetItemInSlot(itemIndex[i])
         if hItem then
             local sItemName = hItem:GetName()
-            if string.find(sItemName, 'item_power_treads') then
+            if string.find(sItemName, 'item_power_treads', 1, true) then
                 local bonusStats = hItem:GetSpecialValueInt('bonus_stat')
                 local treadsState = hItem:GetPowerTreadsStat()
                 if treadsState == ATTRIBUTE_AGILITY then
@@ -964,7 +964,7 @@ function X.SetRatios()
                 end
             end
 
-            if string.find(sItemName, 'evolved') then
+            if string.find(sItemName, 'evolved', 1, true) then
                 local primaryStat = hItem:GetSpecialValueInt('primary_stat')
                 if primaryAttribute == ATTRIBUTE_AGILITY then
                     nAddedAGI = nAddedAGI + primaryStat

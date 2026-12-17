@@ -169,7 +169,7 @@ function X.MinionThink(hMinionUnit)
 
 	-- if Minion.IsValidUnit( hMinionUnit )
 	-- then
-	-- 	if string.find(hMinionUnit:GetUnitName(), "warlock_golem") then
+	-- 	if string.find(hMinionUnit:GetUnitName(), "warlock_golem", 1, true) then
 	-- 		local target = J.GetProperTarget( bot )
 	-- 		local hMinionUnitTarget = hMinionUnit:GetTarget()
 		

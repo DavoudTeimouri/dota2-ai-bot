@@ -320,7 +320,7 @@ function X.ConsiderHolyPersuasion()
     local unitTable = {}
     for _, unit in pairs(GetUnitList(UNIT_LIST_ALLIES))
     do
-        if string.find(unit:GetUnitName(), 'neutral')
+        if string.find(unit:GetUnitName(), 'neutral', 1, true)
         and unit:HasModifier('modifier_chen_holy_persuasion')
         then
             table.insert(unitTable, unit)
@@ -591,7 +591,7 @@ end
 function X.IsThereChenCreepAlive()
     for _, unit in pairs(GetUnitList(UNIT_LIST_ALLIES))
     do
-        if string.find(unit:GetUnitName(), 'neutral')
+        if string.find(unit:GetUnitName(), 'neutral', 1, true)
         and unit:HasModifier('modifier_chen_holy_persuasion')
         then
             return true

@@ -1,7 +1,7 @@
 local bot = GetBot()
 if bot == nil then return end
 local botName = bot:GetUnitName()
-if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
+if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero", 1, true) or bot:IsIllusion() then return end
 
 local Utils = require(GetScriptDirectory()..'/FunLib/utils')
 local EnemyRoles = require(GetScriptDirectory()..'/FunLib/enemy_role_estimation')
@@ -83,7 +83,7 @@ function GetDesire()
     return res
 end
 function GetDesireHelper()
-    if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then
+    if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero", 1, true) or bot:IsIllusion() then
         return BOT_MODE_DESIRE_NONE
     end
 
@@ -1501,7 +1501,7 @@ function ItemOpsDesire()
                         end
                     end
                     local nDropOwner = droppedItem.owner
-                    if nDropOwner ~= nil and nDropOwner == bot and not string.find(itemName, 'token') then
+                    if nDropOwner ~= nil and nDropOwner == bot and not string.find(itemName, 'token', 1, true) then
                         PickedItem = droppedItem
                     end
                     if PickedItem ~= nil and GetItemCost(itemName) > minPickItemCost then

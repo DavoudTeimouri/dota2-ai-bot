@@ -2,7 +2,7 @@ local X = {}
 local bot = GetBot()
 if bot == nil or bot:IsInvulnerable() or not bot:IsHero() or bot:IsIllusion() then return end
 local botName = bot:GetUnitName()
-if not string.find(botName, "hero") then return end
+if not string.find(botName, "hero", 1, true) then return end
 if not bot.frameProcessTime then bot.frameProcessTime = 0.1 end
 
 local team = GetTeam()
@@ -511,7 +511,7 @@ function X.SetReplyHumanTime( tChat )
 	local sChatString = tChat.string
 	local nChatID = tChat.player_id
 
-	if string.find(sChatString, "!sp") or string.find(sChatString, "!speak") then
+	if string.find(sChatString, "!sp", 1, true) or string.find(sChatString, "!speak", 1, true) then
 		local action, target = J.Utils.TrimString(sChatString):match("^(%S+)%s+(.*)$")
 		print("Set to speak: ".. target)
 		J.Customize.Localization = target
@@ -800,7 +800,7 @@ function X.IsThereRecipeInStash( unit )
 		local item = unit:GetItemInSlot(i)
 		if item ~= nil
 		then
-			if string.find(item:GetName(), "item_recipe_")
+			if string.find(item:GetName(), "item_recipe_", 1, true)
 			then
 				amount = amount + 1
 			end
@@ -6012,20 +6012,20 @@ X.ConsiderItemDesire["item_ash_legion_shield"] = function( hItem )
 		if J.IsValid(unit) and J.IsInRange(bot, unit, nRadius) then
 			local sUnitName = unit:GetUnitName()
 
-			if unit:IsHero() and (unit:IsIllusion() or string.find(sUnitName, 'bear')) then
+			if unit:IsHero() and (unit:IsIllusion() or string.find(sUnitName, 'bear', 1, true)) then
 				countControlledHero = countControlledHero + 1
 			end
 
-			if string.find(sUnitName, 'golem') then
+			if string.find(sUnitName, 'golem', 1, true) then
 				return BOT_ACTION_DESIRE_HIGH, bot, 'none', nil
 			end
 
-			if string.find(sUnitName, 'spiderlings')
-			or string.find(sUnitName, 'forge_spirit')
-			or string.find(sUnitName, 'golem')
-			or string.find(sUnitName, 'boar')
-			or string.find(sUnitName, 'furion_treant')
-			or string.find(sUnitName, 'familiars')
+			if string.find(sUnitName, 'spiderlings', 1, true)
+			or string.find(sUnitName, 'forge_spirit', 1, true)
+			or string.find(sUnitName, 'golem', 1, true)
+			or string.find(sUnitName, 'boar', 1, true)
+			or string.find(sUnitName, 'furion_treant', 1, true)
+			or string.find(sUnitName, 'familiars', 1, true)
 			or unit:IsDominated()
 			or unit:HasModifier('modifier_chen_holy_persuasion')
 			then
@@ -8377,7 +8377,7 @@ end
 
 function ItemUsageThink()
 	if RefreshBotHandle() then return end
-	if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
+	if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero", 1, true) or bot:IsIllusion() then return end
 	if bot.lastItemFrameProcessTime == nil then bot.lastItemFrameProcessTime = DotaTime() end
 	if DotaTime() > 30 and (DotaTime() - bot.lastItemFrameProcessTime < (bot.frameProcessTime * (1 + Customize.ThinkLess))) then return end
 	bot.lastItemFrameProcessTime = DotaTime()
@@ -8386,7 +8386,7 @@ end
 
 function AbilityUsageThink()
     if RefreshBotHandle() then return end
-    if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
+    if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero", 1, true) or bot:IsIllusion() then return end
     if bot.lastAbilityFrameProcessTime == nil then bot.lastAbilityFrameProcessTime = DotaTime() end
     if DotaTime() > 30 and (DotaTime() - bot.lastAbilityFrameProcessTime < (bot.frameProcessTime * (1 + Customize.ThinkLess))) and bot.isBear == nil then return end
     bot.lastAbilityFrameProcessTime = DotaTime()

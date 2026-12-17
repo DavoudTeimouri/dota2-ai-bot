@@ -1,7 +1,7 @@
 local X = {}
 
 local bot = GetBot()
-if bot == nil or bot:IsInvulnerable() or not bot:IsHero() or not string.find(bot:GetUnitName(), "hero") then return end
+if bot == nil or bot:IsInvulnerable() or not bot:IsHero() or not string.find(bot:GetUnitName(), "hero", 1, true) then return end
 
 local U = require(GetScriptDirectory()..'/FunLib/minion_lib/utils')
 

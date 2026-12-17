@@ -235,17 +235,17 @@ end
 
 function U.IsAttackingWard(unit)
 	local unit_name = unit:GetUnitName()
-    return string.find(unit_name, 'npc_dota_shadow_shaman_ward')
-		or string.find(unit_name, 'npc_dota_venomancer_plague_ward')
-		or string.find(unit_name, 'npc_dota_witch_doctor_death_ward')
+    return string.find(unit_name, 'npc_dota_shadow_shaman_ward', 1, true)
+		or string.find(unit_name, 'npc_dota_venomancer_plague_ward', 1, true)
+		or string.find(unit_name, 'npc_dota_witch_doctor_death_ward', 1, true)
 end
 
 function U.CantBeControlled(unit)
     local unit_name = unit:GetUnitName()
 	return unit_name == "npc_dota_zeus_cloud"
-		or string.find(unit_name, 'npc_dota_unit_tombstone')
-		or string.find(unit_name, 'npc_dota_pugna_nether_ward')
-		or string.find(unit_name, 'npc_dota_techies')
+		or string.find(unit_name, 'npc_dota_unit_tombstone', 1, true)
+		or string.find(unit_name, 'npc_dota_pugna_nether_ward', 1, true)
+		or string.find(unit_name, 'npc_dota_techies', 1, true)
 		or unit_name == "npc_dota_rattletrap_cog"
 		or unit_name == "npc_dota_rattletrap_rocket"
 		or unit_name == "npc_dota_broodmother_web"
@@ -268,7 +268,7 @@ end
 
 function U.IsMinionWithNoSkill(unit)
     local unit_name = unit:GetUnitName()
-	return string.find(unit_name, 'eidolon')
+	return string.find(unit_name, 'eidolon', 1, true)
 		-- or unit_name == "npc_dota_lesser_eidolon"
 		-- or unit_name == "npc_dota_eidolon"
 		-- or unit_name == "npc_dota_greater_eidolon"
@@ -281,17 +281,17 @@ function U.IsMinionWithNoSkill(unit)
 		or unit_name == "npc_dota_wraith_king_skeleton_warrior"
 		or unit_name == "npc_dota_beastmaster_greater_boar"
 		or unit_name == "npc_dota_dark_troll_warlord_skeleton_warrior"
-		or string.find(unit_name, 'npc_dota_warlock')
-		or string.find(unit_name, 'npc_dota_beastmaster_boar')
-		or string.find(unit_name, 'npc_dota_lycan_wolf')
-		or string.find(unit_name, 'npc_dota_neutral_kobold')
-		or string.find(unit_name, 'npc_dota_creep_goodguys')
-		or string.find(unit_name, 'npc_dota_goodguys_siege')
-		or string.find(unit_name, 'npc_dota_creep_badguys')
-		or string.find(unit_name, 'npc_dota_badguys_siege')
-		or string.find(unit_name, 'npc_dota_necronomicon_warrior')
+		or string.find(unit_name, 'npc_dota_warlock', 1, true)
+		or string.find(unit_name, 'npc_dota_beastmaster_boar', 1, true)
+		or string.find(unit_name, 'npc_dota_lycan_wolf', 1, true)
+		or string.find(unit_name, 'npc_dota_neutral_kobold', 1, true)
+		or string.find(unit_name, 'npc_dota_creep_goodguys', 1, true)
+		or string.find(unit_name, 'npc_dota_goodguys_siege', 1, true)
+		or string.find(unit_name, 'npc_dota_creep_badguys', 1, true)
+		or string.find(unit_name, 'npc_dota_badguys_siege', 1, true)
+		or string.find(unit_name, 'npc_dota_necronomicon_warrior', 1, true)
 
-		-- or string.find(unit_name, 'npc_dota_neutral')
+		-- or string.find(unit_name, 'npc_dota_neutral', 1, true)
 		or unit_name == "npc_dota_neutral_centaur_outrunner"
 		or unit_name == "npc_dota_neutral_fel_beast"
 		or unit_name == "npc_dota_neutral_polar_furbolg_champion"
@@ -340,18 +340,18 @@ function U.IsMinionWithSkill(unit)
 		or unit_name == "npc_dota_neutral_grown_frog"
 		or unit_name == "npc_dota_neutral_ancient_frog_mage"
 		or unit_name == "npc_dota_neutral_ancient_frog"
-		or string.find(unit_name, 'npc_dota_necronomicon_archer')
+		or string.find(unit_name, 'npc_dota_necronomicon_archer', 1, true)
 end
 
 function U.IsFrozeSigil(unit)
     local unit_name = unit:GetUnitName()
-	return string.find(unit_name, 'npc_dota_tusk_frozen_sigil')
+	return string.find(unit_name, 'npc_dota_tusk_frozen_sigil', 1, true)
 end
 
 function U.IsHawk(unit)
     local unit_name = unit:GetUnitName()
 	return unit_name == "npc_dota_scout_hawk"
-		or string.find(unit_name, 'npc_dota_beastmaster_hawk')
+		or string.find(unit_name, 'npc_dota_beastmaster_hawk', 1, true)
 		or unit_name == "npc_dota_greater_hawk"
 end
 
@@ -367,20 +367,20 @@ end
 
 function U.IsBear(unit)
     local unit_name = unit:GetUnitName()
-	return string.find(unit_name, 'npc_dota_lone_druid_bear')
+	return string.find(unit_name, 'npc_dota_lone_druid_bear', 1, true)
 end
 
 function U.IsFamiliar(unit)
     local unit_name = unit:GetUnitName()
-	return string.find(unit_name, 'npc_dota_visage_familiar')
+	return string.find(unit_name, 'npc_dota_visage_familiar', 1, true)
 end
 
 function U.IsPrimalSplit(unit)
     local unit_name = unit:GetUnitName()
-	return string.find(unit_name, 'npc_dota_brewmaster_earth')
-	or string.find(unit_name, 'npc_dota_brewmaster_storm')
-	or string.find(unit_name, 'npc_dota_brewmaster_fire')
-	or string.find(unit_name, 'npc_dota_brewmaster_void')
+	return string.find(unit_name, 'npc_dota_brewmaster_earth', 1, true)
+	or string.find(unit_name, 'npc_dota_brewmaster_storm', 1, true)
+	or string.find(unit_name, 'npc_dota_brewmaster_fire', 1, true)
+	or string.find(unit_name, 'npc_dota_brewmaster_void', 1, true)
 end
 
 return U

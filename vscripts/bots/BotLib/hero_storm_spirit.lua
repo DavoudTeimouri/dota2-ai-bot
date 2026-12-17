@@ -169,7 +169,7 @@ function X.SkillsComplement()
 	ElectricVortexDesire, ElectricVortexTarget = X.ConsiderElectricVortex()
 	if ElectricVortexDesire > 0
 	then
-		if bot:HasScepter() and string.find(GetBot():GetUnitName(), 'storm_spirit')
+		if bot:HasScepter() and string.find(GetBot():GetUnitName(), 'storm_spirit', 1, true)
 		then
 			bot:Action_UseAbility(ElectricVortex)
 			return
@@ -522,7 +522,7 @@ end
 function X.CanDoBallVortex()
 	if  J.CanCastAbility(ElectricVortex)
 	and J.CanCastAbility(BallLightning)
-	and string.find(GetBot():GetUnitName(), 'storm_spirit')
+	and string.find(GetBot():GetUnitName(), 'storm_spirit', 1, true)
 	and bot:HasScepter()
 	and not bot:HasModifier('modifier_bloodseeker_rupture')
     then

@@ -62,7 +62,7 @@ local function buildContext()
         if J.IsValid(u)
            and u:GetTeam() ~= TEAM_NEUTRAL
            and u:GetTeam() ~= TEAM_NONE
-           and not string.find(botName, 'lone_druid_bear')
+           and not string.find(botName, 'lone_druid_bear', 1, true)
            and not u:HasModifier('modifier_necrolyte_reapers_scythe')
            and not u:HasModifier('modifier_dazzle_nothl_projection_physical_body_debuff')
            and not u:HasModifier('modifier_skeleton_king_reincarnation_scepter_active')
@@ -86,13 +86,13 @@ local function buildContext()
             if J.IsInRange(bot, u, 1200) then
                 local name = u:GetUnitName()
                 if bot:GetTeam() ~= u:GetTeam() then
-                    if string.find(name, 'warlock_golem')
-                        or string.find(name, 'tombstone')
-                        or string.find(name, 'npc_dota_phoenix_sun')
+                    if string.find(name, 'warlock_golem', 1, true)
+                        or string.find(name, 'tombstone', 1, true)
+                        or string.find(name, 'npc_dota_phoenix_sun', 1, true)
                     then
                         C.enemyNearbyExtra = C.enemyNearbyExtra + 1
                     end
-                    if string.find(name, 'tower') then
+                    if string.find(name, 'tower', 1, true) then
                         local towerDamage = bot:GetActualIncomingDamage(u:GetAttackDamage() * u:GetAttackSpeed() * 5.0, DAMAGE_TYPE_PHYSICAL) - botHealthRegen * 5.0
                         if towerDamage / botHealth >= 0.5 then
                             C.enemyNearbyExtra = C.enemyNearbyExtra + 1
@@ -100,7 +100,7 @@ local function buildContext()
                         end
                     end
                 else
-                    if string.find(name, 'npc_dota_phoenix_sun') then
+                    if string.find(name, 'npc_dota_phoenix_sun', 1, true) then
                         C.allyNearbyExtra = C.allyNearbyExtra + 1
                     end
                 end
@@ -534,17 +534,17 @@ function X.GetUnitDesire(nRadius)
                 if illusionDamage / botHealth > 0.5 then
                     if illusionDamage / botHealth > 0.65 then return 0.9 else return 0.75 end
                 end
-            elseif string.find(sUnitName, 'warlock_golem') and bIsTargetingThisBot then
+            elseif string.find(sUnitName, 'warlock_golem', 1, true) and bIsTargetingThisBot then
                 local tWarlockGolems = J.GetSameUnitType(bot, 1600, sUnitName, false)
                 unitDamage = J.GetUnitListTotalAttackDamage(bot, tWarlockGolems, 5.0)
                 local golemsDamage = bot:GetActualIncomingDamage(unitDamage, DAMAGE_TYPE_PHYSICAL) - botHealthRegen * 5.0
                 if golemsDamage / botHealth > 0.45 then return 0.9 end
-            elseif string.find(sUnitName, 'spiderlings') and bIsTargetingThisBot and not J.IsInTeamFight(bot, 1600) then
+            elseif string.find(sUnitName, 'spiderlings', 1, true) and bIsTargetingThisBot and not J.IsInTeamFight(bot, 1600) then
                 local tSpiderlings = J.GetSameUnitType(bot, 1600, sUnitName, true)
                 unitDamage = J.GetUnitListTotalAttackDamage(bot, tSpiderlings, 5.0)
                 local spiderlingsDamage = bot:GetActualIncomingDamage(unitDamage, DAMAGE_TYPE_PHYSICAL) - botHealthRegen * 5.0
                 if spiderlingsDamage / botHealth > 0.25 then return 0.75 end
-            elseif string.find(sUnitName, 'eidolon') and bIsTargetingThisBot and not J.IsInTeamFight(bot, 1600) then
+            elseif string.find(sUnitName, 'eidolon', 1, true) and bIsTargetingThisBot and not J.IsInTeamFight(bot, 1600) then
                 local tEidolons = J.GetSameUnitType(bot, 1600, sUnitName, true)
                 unitDamage = J.GetUnitListTotalAttackDamage(bot, tEidolons, 5.0)
                 local eidolonDamage = bot:GetActualIncomingDamage(unitDamage, DAMAGE_TYPE_PHYSICAL) - botHealthRegen * 5.0
@@ -842,7 +842,7 @@ function X.ConsiderCompleteItem()
             for i = 9, 14 do
                 local hStashItem = bot:GetItemInSlot(i)
                 if hStashItem then
-                    if string.find(hStashItem:GetName(), 'item_recipe') then
+                    if string.find(hStashItem:GetName(), 'item_recipe', 1, true) then
                         sItemRecipe = hStashItem:GetName()
                         bRecipeInStash = true
                         break
@@ -858,7 +858,7 @@ function X.ConsiderCompleteItem()
                     local hItem = bot:GetItemInSlot(i)
                     if hItem and not hItem:IsCombineLocked() then
                         local sItemName_ = hItem:GetName()
-                        if i <= 8 and string.find(sItemName_, 'recipe') then
+                        if i <= 8 and string.find(sItemName_, 'recipe', 1, true) then
                             return 0
                         end
                         for j = 1, #tItemComponents do

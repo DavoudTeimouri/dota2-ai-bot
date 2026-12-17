@@ -91,7 +91,7 @@ function GetDesireHelper()
                         then
                             local nNeutralCreeps = member:GetNearbyNeutralCreeps(1300)
                             for j = #nNeutralCreeps, 1, -1 do
-                                if J.IsValid(nNeutralCreeps[j]) and string.find(nNeutralCreeps[j]:GetUnitName(), 'miniboss') then
+                                if J.IsValid(nNeutralCreeps[j]) and string.find(nNeutralCreeps[j]:GetUnitName(), 'miniboss', 1, true) then
                                     bot.tormentor_state = true
                                 end
                             end
@@ -311,7 +311,7 @@ function Think()
             if GetUnitToLocationDistance(bot, TormentorLocation) <= 350 then
                 local nNeutralCreeps = bot:GetNearbyNeutralCreeps(900)
                 for i = #nNeutralCreeps, 1, -1 do
-                    if J.IsValid(nNeutralCreeps[i]) and string.find(nNeutralCreeps[i]:GetUnitName(), 'miniboss') then
+                    if J.IsValid(nNeutralCreeps[i]) and string.find(nNeutralCreeps[i]:GetUnitName(), 'miniboss', 1, true) then
                         fStillAlive = DotaTime()
                         bTormentorAlive = true
                     end
@@ -339,7 +339,7 @@ function Think()
         else
             local tCreeps = bot:GetNearbyNeutralCreeps(900)
             for _, c in pairs(tCreeps) do
-                if J.IsValid(c) and string.find(c:GetUnitName(), 'miniboss') then
+                if J.IsValid(c) and string.find(c:GetUnitName(), 'miniboss', 1, true) then
                     Tormentor = c
                     if GetUnitToUnitDistance(bot, c) > bot:GetAttackRange() + 50 then
                         bot:Action_MoveDirectly(TormentorLocation)
@@ -371,7 +371,7 @@ function X.IsTormentorAlive()
                 if GetUnitToLocationDistance(member, TormentorLocation) <= 350 then
                     local nNeutralCreeps = member:GetNearbyNeutralCreeps(900)
                     for j = #nNeutralCreeps, 1, -1 do
-                        if J.IsValid(nNeutralCreeps[j]) and string.find(nNeutralCreeps[j]:GetUnitName(), 'miniboss') then
+                        if J.IsValid(nNeutralCreeps[j]) and string.find(nNeutralCreeps[j]:GetUnitName(), 'miniboss', 1, true) then
                             return true
                         end
                     end

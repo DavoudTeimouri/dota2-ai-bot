@@ -117,10 +117,10 @@ function X.GetAttackTarget(hMinionUnit)
 
     if J.IsInLaningPhase()
     then
-        if (string.find(hMinionUnitName, 'forge_spirit')
-            or string.find(hMinionUnitName, 'eidolon')
-            or string.find(hMinionUnitName, 'beastmaster_boar')
-            or string.find(hMinionUnitName, 'lycan_wolf')
+        if (string.find(hMinionUnitName, 'forge_spirit', 1, true)
+            or string.find(hMinionUnitName, 'eidolon', 1, true)
+            or string.find(hMinionUnitName, 'beastmaster_boar', 1, true)
+            or string.find(hMinionUnitName, 'lycan_wolf', 1, true)
         )
         and U.IsTargetedByTower(hMinionUnit)
         then
@@ -167,7 +167,7 @@ function X.GetAttackTarget(hMinionUnit)
         and target ~= GetAncient(GetOpposingTeam())
         and X.IsTargetUnderEnemyTower(hMinionUnit, target)
         then
-            if string.find(hMinionUnitName, 'warlock_golem')
+            if string.find(hMinionUnitName, 'warlock_golem', 1, true)
             then
                 local nDamage = hMinionUnit:GetAttackDamage()
                 if J.IsChasingTarget(hMinionUnit, target)
@@ -194,8 +194,8 @@ function X.ConsiderMove(hMinionUnit)
 
     -- Have Naga or TB farm lanes
     local hMinionUnitName = hMinionUnit:GetUnitName()
-    if string.find(hMinionUnitName, 'terrorblade')
-    or string.find(hMinionUnitName, 'naga_siren')
+    if string.find(hMinionUnitName, 'terrorblade', 1, true)
+    or string.find(hMinionUnitName, 'naga_siren', 1, true)
     then
         for i = 1, #nLanes
         do

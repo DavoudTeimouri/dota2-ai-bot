@@ -393,7 +393,7 @@ function X.ConsiderBreatheFire()
 		for _, creep in ipairs(nEnemyCreeps) do
 			if  J.IsValid(creep)
 			and J.CanBeAttacked(creep)
-			and (string.find(creep:GetUnitName(), 'range') or string.find(creep:GetUnitName(), 'flagbearer') or string.find(creep:GetUnitName(), 'siege'))
+			and (string.find(creep:GetUnitName(), 'range', 1, true) or string.find(creep:GetUnitName(), 'flagbearer', 1, true) or string.find(creep:GetUnitName(), 'siege', 1, true))
 			then
 				local eta = (GetUnitToUnitDistance(bot, creep) / nSpeed) + nCastPoint
 				if J.WillKillTarget(creep, nDamage, DAMAGE_TYPE_MAGICAL, eta) then

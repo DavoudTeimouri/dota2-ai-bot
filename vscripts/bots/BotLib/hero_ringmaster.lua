@@ -467,7 +467,7 @@ function X.ConsiderTameTheBeasts()
                 if #tCreepsCanKill >= 2
                 or (#tCreepsCanKill == 1
                     and J.GetManaAfter(nManaCost) > 0.18
-                    and string.find(tCreepsCanKill[1]:GetUnitName(), 'ranged')
+                    and string.find(tCreepsCanKill[1]:GetUnitName(), 'ranged', 1, true)
                     and J.IsValidHero(tEnemyHeroes[1])
                     and J.IsInRange(tCreepsCanKill[1], tEnemyHeroes[1], nOuterRadius))
                 then
@@ -1161,7 +1161,7 @@ function X.IsBeingAttacked(unit)
             local enemyName = enemy:GetUnitName()
             if J.IsValidHero(enemy)
             or J.IsValidBuilding(enemy)
-            or string.find(enemyName, 'warlock_golem')
+            or string.find(enemyName, 'warlock_golem', 1, true)
             then
                 return true
             end
@@ -1181,7 +1181,7 @@ function X.IsUnitBetweenMeAndLocation(hSource, hTarget, vTargetLoc, nRadius)
 		and unit:CanBeSeen()
 		and GetUnitToUnitDistance(GetBot(), unit) <= 1600
 		and not unit:IsBuilding()
-		and not string.find(unit:GetUnitName(), 'ward')
+		and not string.find(unit:GetUnitName(), 'ward', 1, true)
 		and hSource ~= unit
 		and hTarget ~= unit
 		then

@@ -157,7 +157,7 @@ function Utilities:Print(msg, msgType, sound)
 		message = Utilities:ColorString(msg, colors.consoleBad)
 	-- check if they passed what we think is a valid color
 	-- I'm aware this is not a full check, but this is good enough for now
-	elseif string.find(msgType, '#') ~= nil and string.len(msgType) == 7 then
+	elseif string.find(msgType, '#', 1, true) ~= nil and string.len(msgType) == 7 then
 		message = Utilities:ColorString(msg, msgType)
 	end
 	-- print the message
@@ -206,7 +206,7 @@ function Utilities:AnnounceNeutral(bot, item, msgType)
 	if Customize.Localization == 'zh' then
 		local Chat = require('bots.FunLib.aba_chat')
 		local cnName = Chat.GetItemCnName(item.name)
-		if cnName and not string.find(cnName, '未定义') then
+		if cnName and not string.find(cnName, '未定义', 1, true) then
 			itemDisplayName = cnName
 		end
 	end

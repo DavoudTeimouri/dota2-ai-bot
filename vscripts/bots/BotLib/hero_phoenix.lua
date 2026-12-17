@@ -147,7 +147,7 @@ function X.SkillsComplement()
     SupernovaDesire, SupernovaTarget, AllyCast = X.ConsiderSupernova()
     if SupernovaDesire > 0
     then
-        if string.find(GetBot():GetUnitName(), 'phoenix')
+        if string.find(GetBot():GetUnitName(), 'phoenix', 1, true)
         and bot:HasScepter()
         and AllyCast
         then
@@ -847,7 +847,7 @@ function X.ConsiderSupernova()
 
         if #nInRangeEnemy >= 2
         then
-            if string.find(GetBot():GetUnitName(), 'phoenix') and bot:HasScepter()
+            if string.find(GetBot():GetUnitName(), 'phoenix', 1, true) and bot:HasScepter()
             then
                 nInRangeAlly = J.GetAlliesNearLoc(bot:GetLocation(), nCastRange)
                 for _, allyHero in pairs(nInRangeAlly)

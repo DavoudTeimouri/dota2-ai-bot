@@ -412,7 +412,7 @@ function X.ConsiderSummonFamiliars()
 
 	for _, unit in pairs(GetUnitList(UNIT_LIST_ALLIES))
 	do
-        if string.find(unit:GetUnitName(), 'npc_dota_visage_familiar')
+        if string.find(unit:GetUnitName(), 'npc_dota_visage_familiar', 1, true)
         then
 			nCurrFamiliar = nCurrFamiliar + 1
 		end

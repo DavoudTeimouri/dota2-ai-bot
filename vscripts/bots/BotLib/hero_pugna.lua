@@ -727,7 +727,7 @@ function X.ConsiderR()
 
 			for _, a in pairs(nAllyUnits)
 			do
-				if (string.find(a:GetUnitName(), "nether_ward"))
+				if (string.find(a:GetUnitName(), "nether_ward", 1, true))
 				and J.IsInRange(bot, a, nCastRange)
 				then
 					return BOT_ACTION_DESIRE_HIGH, a, "Nether Ward"..J.Chat.GetNormName( botTarget )
